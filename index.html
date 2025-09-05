@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PSM D3.js Analytics Dashboard</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script type="module" src="./js/script.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="header"><h1>PSM Data Driven-Documents (D3) Analytics Dashboard</h1></div>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h3>Data</h3>
+        <div class="field">
+          <label for="file-input">Upload CSV</label>
+          <input id="file-input" type="file" accept=".csv">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Visualization</h3>
+        <div class="field">
+          <label for="graph-select">Choose Graph</label>
+          <select id="graph-select" disabled>
+            <option value="sunburst">Sunburst</option>
+            <option value="force">Force-Directed</option>
+            <option value="timeline">Timeline</option>
+            <option value="radial">Radial Dendrogram</option>
+          </select>
+        </div>
+        <button id="show-graph" class="btn-primary" disabled>Render</button>
+      </div>
+
+      <div class = "card">
+        <h3>Export</h3>
+        <button id="export-png" class="btn-secondary" disabled>Export as PNG</button>
+        <button id="export-svg" class="btn-secondary" disabled>Export as SVG</button>
+        </div>
+
+      <div class = "card">
+          <h3> Greg's Idea</h3>
+          <p>Click the button below to see a new visualization idea.</p>
+          <button id="gregs-idea" class="btn-secondary">Show Greg's Idea</button>
+      </div>
+
+      <div class = "card">
+        <h3> Settings </h3>
+        <div class="field">
+          <label for="theme-select">Theme</label>
+          <select id="theme-select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="PSM">PSM</option>
+          </select>
+          <label for = "placeholder-1"> Placholder Setting</label>
+          <select id="placeholder-1">
+            <option value="option1">Option 1</option>
+            <option value="option2">Option 2</option>
+            <option value="option3">Option 3</option>
+            </select>
+          <label for = "placeholder-1"> Placholder Setting</label>
+              <select id="placeholder-1">
+                <option value="option1">Option 1</option>
+                <option value="option2">Option 2</option>
+                <option value="option3">Option 3</option>
+                </select>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="graphs-container">
+        <div id="empty" class="empty">Upload a CSV to get started.</div>
+        <div class="graph sunburst-container" id="sunburst"></div>
+        <div class="graph" id="force"></div>
+        <div class="graph" id="timeline"></div>
+        <div class="graph" id="sankey"></div>
+        <div class="graph" id="radial"></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
